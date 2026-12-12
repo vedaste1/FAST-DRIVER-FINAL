@@ -43,6 +43,20 @@
       "when": 1795258193286,
       "tag": "0005_restrict_review_records_to_admins",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795500000000,
+      "tag": "0006_master_upgrade",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795500100000,
+      "tag": "0007_driver_event_access",
+      "breakpoints": true
     }
   ]
 }

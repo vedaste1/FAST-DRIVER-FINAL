@@ -15,7 +15,7 @@ Next steps:
 3. ...
 If the customer mentions drinking or feeling unfit to drive, warmly tell them not to drive and recommend a driver-only or vehicle + driver booking. Never encourage drinking. If the request is unrelated to transport, politely say you can only help with transport.`;
 
-export async function recommendService(needs: string) {
+export async function recommendService(needs: string, catalog?: string) {
   const apiKey = process.env['OPENAI_API_KEY'];
   if (!apiKey) throw new Error("AI is not configured.");
   const baseURL = process.env['OPENAI_BASE_URL'];
@@ -23,10 +23,17 @@ export async function recommendService(needs: string) {
     apiKey,
     ...(baseURL ? { baseURL } : {}),
   });
+  const system = catalog
+    ? `${INSTRUCTIONS}
+
+Configured services and starting prices (use ONLY these - never invent services, prices, vehicles or availability):
+${catalog}
+If a service has no price, say the price is on request. For groups, weddings, conferences, school trips or tourism, you may outline what information the customer should prepare for an event quotation (date, participants, vehicles, pickup points).`
+    : INSTRUCTIONS;
   let failure: unknown;
   const result = streamText({
     model: provider(process.env['OPENAI_MODEL'] ?? "gpt-4o-mini"),
-    system: INSTRUCTIONS,
+    system,
     messages: [{ role: "user", content: needs }],
     maxRetries: 0,
     onError: ({ error }) => { failure = error; },

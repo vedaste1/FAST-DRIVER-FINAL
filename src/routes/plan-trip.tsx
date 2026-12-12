@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { SiteLayout, PageHeader } from "@/components/SiteLayout";
 import { getRecommendation } from "@/lib/advisor.functions";
+import { useServices, categoryLabels, formatRwf } from "@/lib/catalogue";
 
 export const Route = createFileRoute("/plan-trip")({
   head: () => ({
@@ -24,6 +25,10 @@ const examples = [
 
 function PlanTrip() {
   const ask = useServerFn(getRecommendation);
+  const services = useServices();
+  const catalog = services
+    .map((s) => `- ${s.name} (${categoryLabels[s.category] ?? s.category}): ${s.base_price_rwf != null ? formatRwf(s.base_price_rwf) : "price on request"}`)
+    .join("\n");
   const [needs, setNeeds] = useState("");
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
@@ -33,7 +38,7 @@ function PlanTrip() {
     e.preventDefault();
     setLoading(true); setError(""); setResult("");
     try {
-      const r = await ask({ data: { needs } });
+      const r = await ask({ data: { needs, catalog } });
       setResult(r.text);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");

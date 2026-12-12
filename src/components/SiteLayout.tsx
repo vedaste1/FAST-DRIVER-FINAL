@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
+  { to: "/events/book", label: "Events" },
   { to: "/plan-trip", label: "AI Advisor" },
   { to: "/drivers", label: "Drivers" },
   { to: "/reviews", label: "Reviews" },
