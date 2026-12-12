@@ -16,29 +16,20 @@ Next steps:
 If the customer mentions drinking or feeling unfit to drive, warmly tell them not to drive and recommend a driver-only or vehicle + driver booking. Never encourage drinking. If the request is unrelated to transport, politely say you can only help with transport.`;
 
 export async function recommendService(needs: string) {
-  const apiKey = process.env['LOVABLE_API_KEY'];
+  const apiKey = process.env['OPENAI_API_KEY'];
   if (!apiKey) throw new Error("AI is not configured.");
+  const baseURL = process.env['OPENAI_BASE_URL'];
   const provider = createOpenAI({
-    baseURL: "https://ai.gateway.lovable.dev/v1",
     apiKey,
-    headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
+    ...(baseURL ? { baseURL } : {}),
   });
   let failure: unknown;
   const result = streamText({
-    model: provider.responses("openai/gpt-6-astra"),
+    model: provider(process.env['OPENAI_MODEL'] ?? "gpt-4o-mini"),
     system: INSTRUCTIONS,
     messages: [{ role: "user", content: needs }],
     maxRetries: 0,
     onError: ({ error }) => { failure = error; },
-    providerOptions: {
-      openai: {
-        store: false,
-        forceReasoning: true,
-        reasoningEffort: "low",
-        reasoningSummary: "auto",
-        include: ["reasoning.encrypted_content"],
-      },
-    },
   });
   const text = await result.text;
   if (failure || !text.trim()) {
