@@ -1,0 +1,51 @@
+import { createOpenAI } from "@ai-sdk/openai";
+import { streamText } from "ai";
+
+const INSTRUCTIONS = `You are the FAST DRIVE trip advisor. FAST DRIVE offers:
+- Land Way: personal drivers, cars, vans, buses (vehicle + driver, or driver-only for the customer's own car)
+- Water Way: licensed boat captains and water transport
+- Air Way: certified pilots and charter flights
+- Special & Events: weddings, conferences, groups with multiple vehicles/drivers
+Read the customer's needs and reply in plain text (no markdown symbols like ** or #), under 150 words, using exactly:
+Recommended service: <one service name>
+Why: <1-2 sentences>
+Next steps:
+1. ...
+2. ...
+3. ...
+If the customer mentions drinking or feeling unfit to drive, warmly tell them not to drive and recommend a driver-only or vehicle + driver booking. Never encourage drinking. If the request is unrelated to transport, politely say you can only help with transport.`;
+
+export async function recommendService(needs: string) {
+  const apiKey = process.env['LOVABLE_API_KEY'];
+  if (!apiKey) throw new Error("AI is not configured.");
+  const provider = createOpenAI({
+    baseURL: "https://ai.gateway.lovable.dev/v1",
+    apiKey,
+    headers: { "Lovable-API-Key": apiKey, "X-Lovable-AIG-SDK": "vercel-ai-sdk" },
+  });
+  let failure: unknown;
+  const result = streamText({
+    model: provider.responses("openai/gpt-6-astra"),
+    system: INSTRUCTIONS,
+    messages: [{ role: "user", content: needs }],
+    maxRetries: 0,
+    onError: ({ error }) => { failure = error; },
+    providerOptions: {
+      openai: {
+        store: false,
+        forceReasoning: true,
+        reasoningEffort: "low",
+        reasoningSummary: "auto",
+        include: ["reasoning.encrypted_content"],
+      },
+    },
+  });
+  const text = await result.text;
+  if (failure || !text.trim()) {
+    const status = (failure as { statusCode?: number })?.statusCode;
+    if (status === 429) throw new Error("Too many requests right now. Please try again in a minute.");
+    if (status === 402 || status === 403) throw new Error("The AI advisor is temporarily unavailable.");
+    throw new Error("We couldn't get a recommendation. Please try again.");
+  }
+  return text.trim();
+}

@@ -1,0 +1,81 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { SiteLayout, PageHeader } from "@/components/SiteLayout";
+import { getRecommendation } from "@/lib/advisor.functions";
+
+export const Route = createFileRoute("/plan-trip")({
+  head: () => ({
+    meta: [
+      { title: "AI Trip Advisor — FAST DRIVE" },
+      { name: "description", content: "Describe your trip and get an AI-powered FAST DRIVE service recommendation." },
+      { property: "og:title", content: "AI Trip Advisor — FAST DRIVE" },
+      { property: "og:description", content: "Describe your trip and get the right FAST DRIVE service and next steps." },
+    ],
+  }),
+  component: PlanTrip,
+});
+
+const examples = [
+  "I'm at a party tonight and had a few drinks. I need someone to drive me and my car home.",
+  "Wedding on Saturday, 40 guests need transport from the church to the venue.",
+  "Two of us need to cross Lake Kivu tomorrow morning.",
+];
+
+function PlanTrip() {
+  const ask = useServerFn(getRecommendation);
+  const [needs, setNeeds] = useState("");
+  const [result, setResult] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setLoading(true); setError(""); setResult("");
+    try {
+      const r = await ask({ data: { needs } });
+      setResult(r.text);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <SiteLayout>
+      <PageHeader title="Plan your trip" sub="Tell us what you need. Our AI-powered advisor suggests the right service and next steps." />
+      <section className="mx-auto grid max-w-6xl gap-8 px-4 pb-20 md:grid-cols-2">
+        <form onSubmit={submit} className="space-y-4">
+          <textarea value={needs} onChange={(e) => setNeeds(e.target.value)} rows={7} maxLength={1500}
+            placeholder="Where are you going, when, how many people, and anything special?"
+            className="w-full rounded-lg border bg-card p-4 text-foreground outline-none focus:border-primary" />
+          <div className="flex flex-wrap gap-2">
+            {examples.map((ex) => (
+              <button type="button" key={ex} onClick={() => setNeeds(ex)}
+                className="rounded-full border px-3 py-1 text-xs text-muted-foreground hover:border-primary hover:text-foreground">
+                {ex.slice(0, 40)}…
+              </button>
+            ))}
+          </div>
+          <button disabled={loading || needs.trim().length < 5}
+            className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground disabled:opacity-50">
+            {loading ? "Thinking…" : "Get recommendation"}
+          </button>
+        </form>
+        <div className="rounded-lg border bg-card p-6">
+          <p className="text-sm font-semibold uppercase tracking-widest text-primary">Your recommendation</p>
+          {error && <p className="mt-4 text-destructive">{error}</p>}
+          {loading && <p className="mt-4 animate-pulse text-muted-foreground">Finding the best option for you…</p>}
+          {result && (
+            <>
+              <p className="mt-4 whitespace-pre-wrap leading-relaxed">{result}</p>
+              <Link to="/contact" className="mt-6 inline-block rounded-md bg-primary px-5 py-2 font-semibold text-primary-foreground">Book now</Link>
+            </>
+          )}
+          {!result && !loading && !error && <p className="mt-4 text-muted-foreground">Your suggested service will appear here.</p>}
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}

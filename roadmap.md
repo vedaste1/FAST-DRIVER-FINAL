@@ -1,0 +1,13 @@
+# Roadmap
+- [x] Driver sign-up (name, phone, licence) with admin approval
+- [x] Admin area to manage drivers
+- [x] Customer booking form with confirmation
+- [x] Admin view of pending bookings
+- [x] Editable pickup date/time/location + driver assignment in admin
+- [x] Public booking tracking page
+- [x] Driver "My trips" list, reviews page, admin reports & review moderation
+- [x] FAQ, Safety, Terms, Privacy pages
+- [ ] Confirmation emails to customer and assigned driver — blocked: needs an email domain the owner owns
+- [ ] Real driver names, licence details and photos on Drivers page — blocked: photos not received yet
+- [x] Fixed fares per service shown at booking, saved on the booking, visible in admin and tracking; admin marks fare paid; driver assignment gated on payment
+- [ ] MTN MoMo + Airtel Money payments — selected by owner; blocked: needs a connected merchant account and real fare prices. Paypack supports both wallets; confirm any existing provider account before connecting.
