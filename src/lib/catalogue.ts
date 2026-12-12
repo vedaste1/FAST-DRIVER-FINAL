@@ -12,6 +12,7 @@ export type ServiceRow = {
   price_note: string | null;
   features: string[];
   active: boolean;
+  featured: boolean;
   sort_order: number;
 };
 
@@ -30,7 +31,7 @@ export type VehicleRow = {
 };
 
 export const SERVICE_COLUMNS =
-  "id,name,slug,category,description,capacity,base_price_rwf,price_note,features,active,sort_order";
+  "id,name,slug,category,description,capacity,base_price_rwf,price_note,features,active,featured,sort_order";
 export const VEHICLE_COLUMNS =
   "id,name,registration,category,transport_type,capacity,description,image_url,features,driver_id,status";
 
@@ -52,9 +53,9 @@ export const categoryDescriptions: Record<string, string> = {
 
 // Used only when the catalogue cannot be loaded (offline preview).
 const fallback: ServiceRow[] = [
-  { id: "f1", name: "Private car with driver", slug: "private-car", category: "land", description: "A professional driver for your own car or one of ours.", capacity: 4, base_price_rwf: 15000, price_note: null, features: ["Professional driver", "Door to door"], active: true, sort_order: 1 },
-  { id: "f2", name: "Boat transport", slug: "boat-transport", category: "water", description: "Licensed boat captains for lake crossings.", capacity: 12, base_price_rwf: 40000, price_note: null, features: ["Licensed captain", "Life jackets"], active: true, sort_order: 2 },
-  { id: "f3", name: "Private air charter", slug: "air-charter", category: "air", description: "Certified pilots and charter flights.", capacity: 8, base_price_rwf: 250000, price_note: null, features: ["Certified pilot"], active: true, sort_order: 3 },
+  { id: "f1", name: "Private car with driver", slug: "private-car", category: "land", description: "A professional driver for your own car or one of ours.", capacity: 4, base_price_rwf: 15000, price_note: null, features: ["Professional driver", "Door to door"], active: true, featured: true, sort_order: 1 },
+  { id: "f2", name: "Boat transport", slug: "boat-transport", category: "water", description: "Licensed boat captains for lake crossings.", capacity: 12, base_price_rwf: 40000, price_note: null, features: ["Licensed captain", "Life jackets"], active: true, featured: true, sort_order: 2 },
+  { id: "f3", name: "Private air charter", slug: "air-charter", category: "air", description: "Certified pilots and charter flights.", capacity: 8, base_price_rwf: 250000, price_note: null, features: ["Certified pilot"], active: true, featured: false, sort_order: 3 },
 ];
 
 export function formatRwf(amount: number | null | undefined): string {

@@ -14,6 +14,8 @@ export const Route = createFileRoute("/plan-trip")({
       { property: "og:description", content: "Describe your trip and get the right FAST DRIVE service and next steps." },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>): { q?: string } =>
+    typeof search["q"] === "string" && search["q"] ? { q: search["q"] } : {},
   component: PlanTrip,
 });
 
@@ -29,7 +31,8 @@ function PlanTrip() {
   const catalog = services
     .map((s) => `- ${s.name} (${categoryLabels[s.category] ?? s.category}): ${s.base_price_rwf != null ? formatRwf(s.base_price_rwf) : "price on request"}`)
     .join("\n");
-  const [needs, setNeeds] = useState("");
+  const { q } = Route.useSearch();
+  const [needs, setNeeds] = useState(q ?? "");
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);

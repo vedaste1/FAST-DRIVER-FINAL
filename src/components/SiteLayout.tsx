@@ -55,32 +55,48 @@ export function SiteLayout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
       <footer className="border-t">
         <div className="road-stripe" />
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm sm:grid-cols-3">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 text-sm sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-display text-lg">FAST<span className="text-primary">DRIVE</span></p>
-            <p className="mt-2 text-muted-foreground">Professional drivers for land, water, air and event transport.</p>
+            <p className="mt-3 text-muted-foreground">
+              Professional transportation on land, water and air across Rwanda - everyday journeys, group travel and full event coordination.
+            </p>
+            <div className="mt-4 flex flex-col gap-1.5">
+              <a href="tel:0784622297" className="text-muted-foreground hover:text-foreground">📞 0784 622 297</a>
+              <a href="mailto:muhirevedaste@gmail.com" className="text-muted-foreground hover:text-foreground">✉️ muhirevedaste@gmail.com</a>
+              <span className="text-muted-foreground">📍 Kigali, Rwanda</span>
+            </div>
           </div>
           <div className="flex flex-col gap-2">
-            <p className="font-semibold">Customers</p>
+            <p className="font-semibold uppercase tracking-wider text-xs">Book & manage</p>
             <Link to="/book" className="text-muted-foreground hover:text-foreground">Book a driver</Link>
-            <Link to="/track" className="text-muted-foreground hover:text-foreground">Track booking</Link>
-            <Link to="/plan-trip" className="text-muted-foreground hover:text-foreground">AI Advisor</Link>
+            <Link to="/events/book" className="text-muted-foreground hover:text-foreground">Book event transport</Link>
+            <Link to="/track" className="text-muted-foreground hover:text-foreground">Track a booking</Link>
+            <Link to="/plan-trip" className="text-muted-foreground hover:text-foreground">AI trip advisor</Link>
+            <Link to="/reviews" className="text-muted-foreground hover:text-foreground">Customer reviews</Link>
+            <Link to="/auth" className="text-muted-foreground hover:text-foreground">Driver login</Link>
           </div>
           <div className="flex flex-col gap-2">
-            <p className="font-semibold">Contact</p>
-            <a href="tel:0784622297" className="text-muted-foreground hover:text-foreground">0784 622 297</a>
-            <a href="mailto:muhirevedaste@gmail.com" className="text-muted-foreground hover:text-foreground">muhirevedaste@gmail.com</a>
-            <span className="text-muted-foreground">Kigali, Rwanda</span>
+            <p className="font-semibold uppercase tracking-wider text-xs">Transportation</p>
+            <Link to="/services" hash="land" className="text-muted-foreground hover:text-foreground">Land transport</Link>
+            <Link to="/services" hash="water" className="text-muted-foreground hover:text-foreground">Water transport</Link>
+            <Link to="/services" hash="air" className="text-muted-foreground hover:text-foreground">Air transport</Link>
+            <Link to="/services" hash="special" className="text-muted-foreground hover:text-foreground">Special transport</Link>
+            <Link to="/events/book" className="text-muted-foreground hover:text-foreground">Events & groups</Link>
+          </div>
+          <div className="flex flex-col gap-2">
+            <p className="font-semibold uppercase tracking-wider text-xs">Company</p>
+            <Link to="/about" className="text-muted-foreground hover:text-foreground">About FAST DRIVE</Link>
+            <Link to="/drivers" className="text-muted-foreground hover:text-foreground">Our drivers</Link>
+            <Link to="/contact" className="text-muted-foreground hover:text-foreground">Contact us</Link>
+            <Link to="/faq" className="text-muted-foreground hover:text-foreground">FAQ</Link>
+            <Link to="/safety" className="text-muted-foreground hover:text-foreground">Safety</Link>
+            <Link to="/terms" className="text-muted-foreground hover:text-foreground">Terms & conditions</Link>
+            <Link to="/privacy" className="text-muted-foreground hover:text-foreground">Privacy policy</Link>
           </div>
         </div>
-        <div className="flex flex-wrap justify-center gap-4 border-t py-4 text-xs text-muted-foreground">
-          <Link to="/faq" className="hover:text-foreground">FAQ</Link>
-          <Link to="/safety" className="hover:text-foreground">Safety</Link>
-          <Link to="/terms" className="hover:text-foreground">Terms</Link>
-          <Link to="/privacy" className="hover:text-foreground">Privacy</Link>
-        </div>
-        <div className="pb-4 text-center text-xs text-muted-foreground">
-          © 2026 FAST DRIVE — Professional transport & road safety.
+        <div className="border-t py-4 text-center text-xs text-muted-foreground">
+          © {new Date().getFullYear()} FAST DRIVE · Kigali, Rwanda · Professional transport & road safety
         </div>
       </footer>
     </div>

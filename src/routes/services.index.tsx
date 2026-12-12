@@ -24,7 +24,7 @@ function ServicesPage() {
           const list = services.filter((s) => s.category === cat);
           if (list.length === 0) return null;
           return (
-            <div key={cat}>
+            <div key={cat} id={cat} className="scroll-mt-24">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <div>
                   <h2 className="text-3xl">{categoryLabels[cat]}</h2>

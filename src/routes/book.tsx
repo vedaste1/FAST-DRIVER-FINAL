@@ -13,12 +13,24 @@ export const Route = createFileRoute("/book")({
       { property: "og:description", content: "Request a safe, verified FAST DRIVE driver for your trip or event." },
     ],
   }),
+  validateSearch: (search: Record<string, unknown>): BookSearch => {
+    const out: BookSearch = {};
+    for (const key of ["category", "from", "to", "date"] as const) {
+      const value = search[key];
+      if (typeof value === "string" && value) out[key] = value;
+    }
+    const passengers = Number(search["passengers"]);
+    if (Number.isFinite(passengers) && passengers > 0) out.passengers = Math.min(60, Math.floor(passengers));
+    return out;
+  },
   component: BookPage,
 });
 
 const input = "w-full rounded-md border bg-background px-3 py-2";
 const btn = "rounded-md px-4 py-2 text-sm font-semibold";
 const CATS = ["land", "water", "air", "special"] as const;
+
+export type BookSearch = { category?: string; from?: string; to?: string; date?: string; passengers?: number };
 
 type Form = {
   customer_name: string; phone: string; email: string;
@@ -30,10 +42,18 @@ const emptyForm: Form = { customer_name: "", phone: "", email: "", pickup: "", d
 
 function BookPage() {
   const services = useServices();
-  const [step, setStep] = useState(1);
-  const [category, setCategory] = useState<string | null>(null);
+  const search = Route.useSearch();
+  const initialCategory = search.category && (CATS as readonly string[]).includes(search.category) ? search.category : null;
+  const [step, setStep] = useState(initialCategory ? 2 : 1);
+  const [category, setCategory] = useState<string | null>(initialCategory);
   const [service, setService] = useState<ServiceRow | null>(null);
-  const [form, setForm] = useState<Form>(emptyForm);
+  const [form, setForm] = useState<Form>({
+    ...emptyForm,
+    pickup: search.from ?? "",
+    destination: search.to ?? "",
+    date: search.date ?? "",
+    passengers: search.passengers ?? 1,
+  });
   const [ref, setRef] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

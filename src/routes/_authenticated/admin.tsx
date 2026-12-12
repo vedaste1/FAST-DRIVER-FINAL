@@ -548,6 +548,9 @@ function Services({ services, reload }: { services: Service[]; reload: () => voi
   async function toggle(s: Service) {
     await supabase.from("services").update({ active: !s.active }).eq("id", s.id); reload();
   }
+  async function toggleFeatured(s: Service) {
+    await supabase.from("services").update({ featured: !s.featured }).eq("id", s.id); reload();
+  }
   async function remove(id: string) {
     if (!confirm("Delete this service? Existing bookings keep their record.")) return;
     await supabase.from("services").delete().eq("id", id); reload();
@@ -575,9 +578,10 @@ function Services({ services, reload }: { services: Service[]; reload: () => voi
           <div key={s.id} className={`${card} flex flex-wrap items-center justify-between gap-3`}>
             <div>
               <p className={`font-semibold ${s.active ? "" : "text-muted-foreground line-through"}`}>{s.name}</p>
-              <p className="text-xs text-muted-foreground">{categoryLabels[s.category] ?? s.category} · {s.slug} · {s.base_price_rwf != null ? formatRwf(s.base_price_rwf) : "on request"}{s.capacity ? ` · ${s.capacity} seats` : ""}</p>
+              <p className="text-xs text-muted-foreground">{categoryLabels[s.category] ?? s.category} · {s.slug} · {s.base_price_rwf != null ? formatRwf(s.base_price_rwf) : "on request"}{s.capacity ? ` · ${s.capacity} seats` : ""}{s.featured ? " · featured on homepage" : ""}</p>
             </div>
             <div className="flex gap-2">
+              <button onClick={() => toggleFeatured(s)} className={`${btn} border`}>{s.featured ? "Unfeature" : "Feature"}</button>
               <button onClick={() => toggle(s)} className={`${btn} border`}>{s.active ? "Deactivate" : "Activate"}</button>
               <button onClick={() => remove(s.id)} className="text-xs text-destructive underline">Delete</button>
             </div>

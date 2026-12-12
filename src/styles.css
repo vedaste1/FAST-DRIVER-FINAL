@@ -72,3 +72,23 @@
   background: repeating-linear-gradient(90deg, var(--primary) 0 40px, transparent 40px 70px);
   height: 4px;
 }
+@utility hero-overlay-strong {
+  background: linear-gradient(180deg, oklch(0.17 0.03 255 / 45%) 0%, oklch(0.17 0.03 255 / 72%) 55%, oklch(0.17 0.03 255 / 97%) 100%);
+}
+@utility card-glow {
+  box-shadow: 0 20px 60px -20px oklch(0.17 0.03 255 / 80%);
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@layer utilities {
+  .fade-up { animation: fade-up 0.7s ease-out both; }
+  .fade-up-1 { animation: fade-up 0.7s ease-out 0.12s both; }
+  .fade-up-2 { animation: fade-up 0.7s ease-out 0.24s both; }
+  .fade-up-3 { animation: fade-up 0.7s ease-out 0.36s both; }
+  @media (prefers-reduced-motion: reduce) {
+    .fade-up, .fade-up-1, .fade-up-2, .fade-up-3 { animation: none; }
+  }
+}

@@ -57,6 +57,13 @@
       "when": 1795500100000,
       "tag": "0007_driver_event_access",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1795500200000,
+      "tag": "0008_featured_services",
+      "breakpoints": true
     }
   ]
 }
