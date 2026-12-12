@@ -71,14 +71,22 @@ function PlanTrip() {
             {loading ? "Thinking…" : "Get recommendation"}
           </button>
         </form>
-        <div className="rounded-lg border bg-card p-6">
+        <div className="rounded-lg border bg-card p-6" aria-live="polite">
           <p className="text-sm font-semibold uppercase tracking-widest text-primary">Your recommendation</p>
-          {error && <p className="mt-4 text-destructive">{error}</p>}
+          {error && (
+            <div className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 p-4 text-sm text-destructive">
+              {error}
+              <Link to="/book" className="mt-2 block font-semibold underline">Continue with a normal booking instead →</Link>
+            </div>
+          )}
           {loading && <p className="mt-4 animate-pulse text-muted-foreground">Finding the best option for you…</p>}
           {result && (
             <>
               <p className="mt-4 whitespace-pre-wrap leading-relaxed">{result}</p>
-              <Link to="/contact" className="mt-6 inline-block rounded-md bg-primary px-5 py-2 font-semibold text-primary-foreground">Book now</Link>
+              <div className="mt-6 flex flex-wrap gap-2">
+                <Link to="/book" className="rounded-md bg-primary px-5 py-2 font-semibold text-primary-foreground">Book now</Link>
+                <Link to="/events/book" className="rounded-md border px-5 py-2 font-semibold">Planning an event?</Link>
+              </div>
             </>
           )}
           {!result && !loading && !error && <p className="mt-4 text-muted-foreground">Your suggested service will appear here.</p>}

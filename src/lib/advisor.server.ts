@@ -17,7 +17,7 @@ If the customer mentions drinking or feeling unfit to drive, warmly tell them no
 
 export async function recommendService(needs: string, catalog?: string) {
   const apiKey = process.env['OPENAI_API_KEY'];
-  if (!apiKey) throw new Error("AI is not configured.");
+  if (!apiKey) throw new Error("The AI advisor isn't available right now. Call FAST DRIVE on 0784 622 297 or use the booking page.");
   const baseURL = process.env['OPENAI_BASE_URL'];
   const provider = createOpenAI({
     apiKey,
@@ -32,9 +32,12 @@ If a service has no price, say the price is on request. For groups, weddings, co
     : INSTRUCTIONS;
   let failure: unknown;
   const result = streamText({
-    model: provider(process.env['OPENAI_MODEL'] ?? "gpt-4o-mini"),
+    // .chat() keeps compatibility with OpenAI and any OpenAI-compatible gateway.
+    model: provider.chat(process.env['OPENAI_MODEL'] ?? "gpt-4o-mini"),
     system,
     messages: [{ role: "user", content: needs }],
+    maxOutputTokens: 400,
+    abortSignal: AbortSignal.timeout(30_000),
     maxRetries: 0,
     onError: ({ error }) => { failure = error; },
   });

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -34,6 +34,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
+            <ThemeToggle />
             <Link to="/auth" className="text-sm text-muted-foreground hover:text-foreground">Driver login</Link>
             <Link to="/book" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">Book a driver</Link>
           </div>
@@ -43,6 +44,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
         {open && (
           <nav className="flex flex-col gap-1 border-t px-4 py-3 lg:hidden">
+            <div className="flex items-center justify-between px-2 py-2">
+              <span className="text-sm text-muted-foreground">Theme</span>
+              <ThemeToggle />
+            </div>
             {[...nav, { to: "/auth", label: "Driver login" } as const, { to: "/book", label: "Book a driver" } as const].map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="rounded px-2 py-2 text-sm text-muted-foreground hover:bg-muted"
                 activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>
@@ -100,6 +105,46 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         </div>
       </footer>
     </div>
+  );
+}
+
+export function ThemeToggle() {
+  const [light, setLight] = useState(false);
+
+  useEffect(() => {
+    setLight(document.documentElement.classList.contains("light"));
+  }, []);
+
+  function toggle() {
+    const next = !light;
+    setLight(next);
+    document.documentElement.classList.toggle("light", next);
+    try {
+      localStorage.setItem("theme", next ? "light" : "dark");
+    } catch {
+      /* storage blocked - theme still applies for this page */
+    }
+  }
+
+  const icon = "h-4.5 w-4.5";
+  return (
+    <button
+      onClick={toggle}
+      aria-label={light ? "Switch to dark theme" : "Switch to white theme"}
+      title={light ? "Switch to dark theme" : "Switch to white theme"}
+      className="rounded-md border p-2 text-muted-foreground transition hover:border-primary hover:text-foreground"
+    >
+      {light ? (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" className={icon} aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z" />
+        </svg>
+      ) : (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" className={icon} aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+        </svg>
+      )}
+    </button>
   );
 }
 
