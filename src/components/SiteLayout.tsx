@@ -34,9 +34,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             ))}
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
-            <ThemeToggle />
             <Link to="/auth" className="text-sm text-muted-foreground hover:text-foreground">Driver login</Link>
             <Link to="/book" className="rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90">Book a driver</Link>
+            <ThemeToggle />
           </div>
           <button className="rounded-md border px-3 py-1.5 text-sm lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
             {open ? "Close" : "Menu"}
