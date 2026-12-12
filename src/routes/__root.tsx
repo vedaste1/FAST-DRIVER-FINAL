@@ -101,7 +101,7 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* Apply the saved theme before first paint to avoid a flash. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: "try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light')}catch(e){}",
+            __html: "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}",
           }}
         />
       </head>

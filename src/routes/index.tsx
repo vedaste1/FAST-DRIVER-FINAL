@@ -49,7 +49,7 @@ function SectionHeading({ eyebrow, title, sub }: { eyebrow?: string; title: stri
   return (
     <div className="max-w-2xl">
       {eyebrow && <p className="text-sm font-semibold uppercase tracking-widest text-primary">{eyebrow}</p>}
-      <h2 className="mt-2 text-3xl md:text-4xl">{title}</h2>
+      <h2 className="mt-2 text-section">{title}</h2>
       {sub && <p className="mt-3 text-muted-foreground">{sub}</p>}
     </div>
   );
@@ -89,17 +89,22 @@ function Hero() {
       <img src={hero} alt="FAST DRIVE professional driver ready for the road" className="absolute inset-0 h-full w-full object-cover" />
       <div className="hero-overlay-strong absolute inset-0" />
       <div className="relative mx-auto max-w-6xl px-4 pb-44 pt-20 md:pt-28">
-        <p className="fade-up text-sm font-semibold uppercase tracking-widest text-primary">FAST DRIVE · Rwanda · Land · Water · Air</p>
-        <h1 className="fade-up-1 mt-4 max-w-3xl text-5xl leading-tight md:text-7xl">
-          Travel Smarter. <span className="text-primary">Go Further</span> with FAST DRIVE.
+        <p className="fade-up text-sm font-semibold uppercase tracking-widest text-[#FFB900]">FAST DRIVE · Rwanda · Land · Water · Air</p>
+        <h1 className="fade-up-1 mt-4 max-w-3xl text-hero text-white">
+          Travel Smarter. <span className="text-[#FFB900]">Go Further</span> with FAST DRIVE.
         </h1>
-        <p className="fade-up-2 mt-6 max-w-xl text-lg text-muted-foreground">
-          Discover reliable, comfortable and convenient transportation solutions across Rwanda. From everyday journeys to unforgettable special events, we make every journey easier.
+        <p className="fade-up-2 mt-6 max-w-xl text-base text-white/80 md:text-lg">
+          Reliable, safe and comfortable transportation across Rwanda, by land, water and air, for every journey and special event.
         </p>
-        <div className="fade-up-3 mt-8 flex flex-wrap gap-3">
-          <Link to="/book" className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90">Book Your Journey</Link>
-          <Link to="/services" className="rounded-md border px-6 py-3 font-semibold hover:bg-secondary">Explore Our Services</Link>
-          <Link to="/track" className="rounded-md px-6 py-3 font-semibold text-muted-foreground hover:text-foreground">Track Booking →</Link>
+        <div className="fade-up-2 mt-8 flex flex-wrap gap-3">
+          <Link to="/book" className="btn-blue px-6 py-3 text-base">Book Your Journey</Link>
+          <Link to="/services" className="rounded-md border border-white/40 px-6 py-3 font-semibold text-white transition hover:bg-white/10">Explore Our Services</Link>
+          <Link to="/track" className="rounded-md px-6 py-3 font-semibold text-white/70 hover:text-white">Track Booking →</Link>
+        </div>
+        <div className="fade-up-3 mt-10 flex flex-wrap gap-x-8 gap-y-3 text-sm font-medium text-white/85">
+          <span className="flex items-center gap-2"><Icon name="shield" className="h-4 w-4 text-[#FFB900]" /> Professional Drivers</span>
+          <span className="flex items-center gap-2"><Icon name="layers" className="h-4 w-4 text-[#FFB900]" /> Modern Fleet</span>
+          <span className="flex items-center gap-2"><Icon name="support" className="h-4 w-4 text-[#FFB900]" /> Customer Support</span>
         </div>
       </div>
     </section>
@@ -226,11 +231,11 @@ function ServicesSection({ services }: { services: ReturnType<typeof useServices
                 {c.features.map((f) => <li key={f} className="text-muted-foreground">✓ {f}</li>)}
               </ul>
               <p className="mt-3 text-xs uppercase tracking-wider text-muted-foreground">{c.count} service{c.count > 1 ? "s" : ""} available</p>
-              <div className="mt-4 flex gap-2">
-                <Link to="/services" hash={c.cat} className="rounded-md border px-3 py-1.5 text-sm font-semibold hover:bg-secondary">Explore</Link>
+              <div className="mt-4 flex items-center justify-between gap-2">
+                <Link to="/services" hash={c.cat} className="text-sm font-semibold text-primary hover:underline">Explore →</Link>
                 {c.cat === "event"
-                  ? <Link to="/events/book" className="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground">Plan event</Link>
-                  : <Link to="/book" search={{ category: c.bookTo }} className="rounded-md bg-primary px-3 py-1.5 text-sm font-semibold text-primary-foreground">Book now</Link>}
+                  ? <Link to="/events/book" className="rounded-md bg-[#FFB900] px-3 py-1.5 text-sm font-bold text-[#071A35] transition hover:bg-[#EAA800]">Plan event</Link>
+                  : <Link to="/book" search={{ category: c.bookTo }} className="rounded-md bg-[#FFB900] px-3 py-1.5 text-sm font-bold text-[#071A35] transition hover:bg-[#EAA800]">Book now</Link>}
               </div>
             </div>
           </article>
@@ -275,23 +280,23 @@ function Experiences({ services }: { services: ReturnType<typeof useServices> })
 function EventsPromo() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-20">
-      <div className="overflow-hidden rounded-xl border bg-card">
+      <div className="overflow-hidden rounded-xl bg-[#071A35] text-white shadow-xl">
         <div className="grid md:grid-cols-2">
-          <img src={event} alt="Event transportation for weddings and conferences" loading="lazy" width={1024} height={768} className="h-64 w-full object-cover md:h-full" />
+          <img src={event} alt="Wedding and conference transportation by FAST DRIVE" loading="lazy" width={1024} height={768} className="h-64 w-full object-cover md:h-full" />
           <div className="p-8 md:p-10">
-            <p className="text-sm font-semibold uppercase tracking-widest text-primary">Special events</p>
-            <h2 className="mt-2 text-3xl md:text-4xl">Make Every Special Occasion Extraordinary.</h2>
-            <p className="mt-4 text-muted-foreground">
-              From weddings and corporate conferences to school trips and large celebrations, FAST DRIVE coordinates transportation for events of every size.
+            <p className="text-sm font-semibold uppercase tracking-widest text-[#FFB900]">Special events</p>
+            <h2 className="mt-2 text-section text-white">Perfect for Your Special Events.</h2>
+            <p className="mt-4 text-white/75">
+              Weddings, corporate events, conferences, school trips and more. Let FAST DRIVE coordinate transportation for your important occasions.
             </p>
             <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
               {["Multiple vehicles in one request", "Multiple pickup locations", "Coordinated transportation schedules", "Return transport & waiting time", "VIP and accessibility options", "Personal quotation before confirmation"].map((f) => (
-                <li key={f} className="rounded-md border p-2.5">✓ {f}</li>
+                <li key={f} className="rounded-md border border-white/15 bg-white/5 p-2.5 text-white/90">✓ {f}</li>
               ))}
             </ul>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to="/events/book" className="rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Plan Your Event</Link>
-              <Link to="/track" className="rounded-md border px-5 py-2.5 font-semibold">Track event request</Link>
+              <Link to="/events/book" className="btn-gold">Plan Your Event</Link>
+              <Link to="/track" className="rounded-md border border-white/30 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10">Track event request</Link>
             </div>
           </div>
         </div>
@@ -393,7 +398,10 @@ function Fleet({ vehicles }: { vehicles: ReturnType<typeof useVehicles> }) {
   };
   return (
     <section className="mx-auto max-w-6xl px-4 pb-20">
-      <SectionHeading eyebrow="Our fleet" title="Featured fleet" sub="Transport resources registered in the FAST DRIVE fleet." />
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <SectionHeading eyebrow="Our fleet" title="Featured fleet" sub="Transport resources registered in the FAST DRIVE fleet." />
+        <Link to="/fleet" className="text-sm font-semibold text-primary underline">View fleet →</Link>
+      </div>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {vehicles.map((v) => (
           <article key={v.id} className="overflow-hidden rounded-lg border bg-card">
@@ -526,14 +534,14 @@ function FinalCta() {
       <img src={hero} alt="" aria-hidden="true" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-[#071A35]/85" />
       <div className="relative mx-auto max-w-6xl px-4 py-20 text-center">
-        <h2 className="mx-auto max-w-2xl text-4xl md:text-5xl">Wherever You're Going, Let's Get You There.</h2>
-        <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+        <h2 className="mx-auto max-w-2xl text-section text-white">Wherever You're Going, Let's Get You There.</h2>
+        <p className="mx-auto mt-4 max-w-xl text-white/75">
           Your next journey starts with FAST DRIVE. Explore our services and make your reservation today.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link to="/book" className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground hover:opacity-90">Book Your Journey</Link>
-          <Link to="/events/book" className="rounded-md border px-6 py-3 font-semibold hover:bg-secondary">Plan Your Special Event</Link>
-          <Link to="/contact" className="rounded-md px-6 py-3 font-semibold text-muted-foreground hover:text-foreground">Contact Us</Link>
+          <Link to="/book" className="btn-blue px-6 py-3 text-base">Book Your Journey</Link>
+          <Link to="/events/book" className="btn-gold px-6 py-3 text-base">Plan Your Special Event</Link>
+          <Link to="/contact" className="rounded-md border border-white/30 px-6 py-3 font-semibold text-white hover:bg-white/10">Contact Us</Link>
         </div>
       </div>
     </section>

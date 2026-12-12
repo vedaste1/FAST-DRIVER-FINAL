@@ -4,13 +4,14 @@ import { useEffect, useState, type ReactNode } from "react";
 const nav = [
   { to: "/", label: "Home" },
   { to: "/services", label: "Services" },
-  { to: "/events/book", label: "Events" },
+  { to: "/events/book", label: "Special Events" },
+  { to: "/fleet", label: "Fleet" },
   { to: "/plan-trip", label: "AI Advisor" },
   { to: "/drivers", label: "Drivers" },
   { to: "/reviews", label: "Reviews" },
-  { to: "/about", label: "About" },
+  { to: "/about", label: "About Us" },
   { to: "/contact", label: "Contact" },
-  { to: "/track", label: "Track booking" },
+  { to: "/track", label: "Track Booking" },
 ] as const;
 
 export function SiteLayout({ children }: { children: ReactNode }) {
@@ -109,18 +110,18 @@ export function SiteLayout({ children }: { children: ReactNode }) {
 }
 
 export function ThemeToggle() {
-  const [light, setLight] = useState(false);
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    setLight(document.documentElement.classList.contains("light"));
+    setDark(document.documentElement.classList.contains("dark"));
   }, []);
 
   function toggle() {
-    const next = !light;
-    setLight(next);
-    document.documentElement.classList.toggle("light", next);
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
     try {
-      localStorage.setItem("theme", next ? "light" : "dark");
+      localStorage.setItem("theme", next ? "dark" : "light");
     } catch {
       /* storage blocked - theme still applies for this page */
     }
@@ -130,11 +131,11 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={light ? "Switch to dark theme" : "Switch to white theme"}
-      title={light ? "Switch to dark theme" : "Switch to white theme"}
+      aria-label={dark ? "Switch to white theme" : "Switch to dark theme"}
+      title={dark ? "Switch to white theme" : "Switch to dark theme"}
       className="rounded-md border p-2 text-muted-foreground transition hover:border-primary hover:text-foreground"
     >
-      {light ? (
+      {dark ? (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" className={icon} aria-hidden="true">
           <path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z" />
         </svg>
@@ -150,9 +151,9 @@ export function ThemeToggle() {
 
 export function PageHeader({ title, sub }: { title: string; sub: string }) {
   return (
-    <section className="mx-auto max-w-6xl px-4 pb-8 pt-16">
-      <h1 className="text-4xl md:text-5xl">{title}</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted-foreground">{sub}</p>
+    <section className="mx-auto max-w-6xl px-4 pb-8 pt-14">
+      <h1 className="text-section">{title}</h1>
+      <p className="mt-3 max-w-2xl text-base text-muted-foreground md:text-lg">{sub}</p>
     </section>
   );
 }

@@ -17,6 +17,7 @@ import { Route as BookRouteImport } from './routes/book'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DriversRouteImport } from './routes/drivers'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as PlanTripRouteImport } from './routes/plan-trip'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReviewsRouteImport } from './routes/reviews'
@@ -67,6 +68,11 @@ const DriversRoute = DriversRouteImport.update({
 const FaqRoute = FaqRouteImport.update({
   id: '/faq',
   path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FleetRoute = FleetRouteImport.update({
+  id: '/fleet',
+  path: '/fleet',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlanTripRoute = PlanTripRouteImport.update({
@@ -138,6 +144,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/drivers': typeof DriversRoute
   '/faq': typeof FaqRoute
+  '/fleet': typeof FleetRoute
   '/plan-trip': typeof PlanTripRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/drivers': typeof DriversRoute
   '/faq': typeof FaqRoute
+  '/fleet': typeof FleetRoute
   '/plan-trip': typeof PlanTripRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/drivers': typeof DriversRoute
   '/faq': typeof FaqRoute
+  '/fleet': typeof FleetRoute
   '/plan-trip': typeof PlanTripRoute
   '/privacy': typeof PrivacyRoute
   '/reviews': typeof ReviewsRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/drivers'
     | '/faq'
+    | '/fleet'
     | '/plan-trip'
     | '/privacy'
     | '/reviews'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/drivers'
     | '/faq'
+    | '/fleet'
     | '/plan-trip'
     | '/privacy'
     | '/reviews'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/drivers'
     | '/faq'
+    | '/fleet'
     | '/plan-trip'
     | '/privacy'
     | '/reviews'
@@ -269,6 +281,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DriversRoute: typeof DriversRoute
   FaqRoute: typeof FaqRoute
+  FleetRoute: typeof FleetRoute
   PlanTripRoute: typeof PlanTripRoute
   PrivacyRoute: typeof PrivacyRoute
   ReviewsRoute: typeof ReviewsRoute
@@ -335,6 +348,13 @@ declare module '@tanstack/react-router' {
       path: '/faq'
       fullPath: '/faq'
       preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fleet': {
+      id: '/fleet'
+      path: '/fleet'
+      fullPath: '/fleet'
+      preLoaderRoute: typeof FleetRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/plan-trip': {
@@ -460,6 +480,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DriversRoute: DriversRoute,
   FaqRoute: FaqRoute,
+  FleetRoute: FleetRoute,
   PlanTripRoute: PlanTripRoute,
   PrivacyRoute: PrivacyRoute,
   ReviewsRoute: ReviewsRoute,
